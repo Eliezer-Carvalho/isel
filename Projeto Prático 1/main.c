@@ -1,5 +1,5 @@
 #include <stdio.h> 
-#include <locale.h>
+#include <windows.h>
 
 // Exercício Número 1
 typedef struct {
@@ -8,12 +8,27 @@ typedef struct {
 } Amostra;
 
 // Exercício Número 2
-Amostra ler_ficheiro (char file_name [], int* len_amostras) {
+void ex2 (char file_name [], int* len_amostras) {
 
+    char buffer [5];
+    
     FILE* ficheiro;
-    ficheiro = fopen ("")
+    ficheiro = fopen (file_name, "r");
 
+    if (ficheiro == NULL) {
+        printf ("Não foi possível abrir o ficheiro!");
+    }   
 
+    while (fgets (buffer, sizeof (buffer), ficheiro) != NULL) { //EOF não dá, não percebo porquê
+        (*len_amostras)++;
+        printf ("%s", buffer);
+
+        if (*len_amostras > 100) {
+            break;
+        } 
+    }
+
+    // printf ("%i", *len_amostras);
 }
 
 
@@ -21,10 +36,19 @@ Amostra ler_ficheiro (char file_name [], int* len_amostras) {
 
 int main () {
 
-    setlocale (LC_ALL, "pt-PT");
-    setlocale (LC_NUMERIC, "C");
-
+    char path [50];
     
+    int num_amostras = 0;
+    int* pointer_num_amostras;
+    pointer_num_amostras = &num_amostras;
+
+
+    printf ("Digite o nome do ficheiro a abrir: ");
+    scanf ("%s", &path);
+
+    ex2 (path, pointer_num_amostras);
 
     return 0;
+
+
 }

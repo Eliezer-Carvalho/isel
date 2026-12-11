@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
-#define BUFFER_SIZE 50
+#define BUFFER_SIZE 5
 
 void escrever_linhas (FILE* ficheiro, char buffer [], int linhas) {
 
@@ -23,7 +23,7 @@ int main () {
     SetConsoleOutputCP (CP_UTF8);
     SetConsoleCP (CP_UTF8);
 
-    char path [25];
+    char path [10];
     char buffer [BUFFER_SIZE];
     int linhas;
 
