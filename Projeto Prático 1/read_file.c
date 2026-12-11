@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
-#define BUFFER_SIZE 5
+#define BUFFER_SIZE 50
 
 void escrever_linhas (FILE* ficheiro, char buffer [], int linhas) {
 
