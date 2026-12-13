@@ -1,6 +1,7 @@
 #include <stdio.h> 
 #include <windows.h>
 #include <string.h>
+#include <math.h>
 
 // Exercício 1
 typedef struct {
@@ -177,11 +178,27 @@ void valorMean (int num_amostras, Amostra vetor []) {
     // C internamente poderia converter o 1 para float
     valor_mean = 1.0f / num_amostras * sum;
 
-    printf ("O vetor (até um total de %i amostras) tem uma média de tensão de %.2f volts!", num_amostras, valor_mean);
+    printf ("O vetor (até um total de %i amostras) tem uma média de tensão de %.2f volts!\n", num_amostras, valor_mean);
 }
 
 
+// Exercício 5
+void RMS (int num_amostras, Amostra vetor []) {
+    /*
+    Root Mean Square ou em Eletrónica Valor Eficaz simboliza a tensão necessária em DC para aplicar o mesmo efeito térmico que em AC. (Se A MeMóRiA não me falha)
+    RMS é a raiz de 1/num_amostras * Somatório do valor ao quadrado de i, até num_amostras começando em 1.
+    */
 
+    float rms;
+    float sum;
+
+    for (int i = 0; i < num_amostras; ++i) {
+        sum += vetor[i].tensão * vetor[i].tensão;
+    }
+    rms = sqrt ((1.0f / num_amostras) * sum);
+
+    printf ("O vetor (até um total de %i amostras) tem um valor eficaz de %.2f volts!", num_amostras, rms);
+}
 
 
 
@@ -224,7 +241,7 @@ int main () {
     
     // Valor Médio
     valorMean (20, Vetor_Amostras);
-     
+    RMS (20, Vetor_Amostras);
 
 
     free (Vetor_Amostras);
