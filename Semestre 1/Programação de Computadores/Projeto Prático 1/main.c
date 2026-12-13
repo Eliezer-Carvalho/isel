@@ -100,6 +100,11 @@ Amostra* func (char nome_file [], int* num_amostras) {
             }
         */
         Amostra* vetor = malloc (*num_amostras * sizeof (Amostra)); // Cria a variável 'vetor' do tipo Amostra com um índice = *num_amostras.
+        if (vetor == NULL) {
+            printf ("Não foi possível criar o vetor com a dimensão pretendida!");
+            // Aqui não consigo 'return 1' porque a função tem de retornar um tipo Amostra.
+        }
+
 
         rewind (ficheiro); // Permite voltar ao início do ficheiro - Página 77 da Sebenta
         fgets (buffer, sizeof (buffer), ficheiro);
@@ -197,13 +202,78 @@ void RMS (int num_amostras, Amostra vetor []) {
     }
     rms = sqrt ((1.0f / num_amostras) * sum);
 
-    printf ("O vetor (até um total de %i amostras) tem um valor eficaz de %.2f volts!", num_amostras, rms);
+    printf ("O vetor (até um total de %i amostras) tem um valor eficaz de %.2f volts!\n", num_amostras, rms);
 }
 
 
+// Exercício 6
+Amostra* add_const (int num_amostras, Amostra vetor [], float constante, char save) {
+    
+    Amostra* new_vetor = malloc (num_amostras * sizeof (Amostra)); // Aqui cometi o erro de colocar 'sizeof (float)'
+    if (new_vetor == NULL) {
+        printf ("Não foi possível criar o vetor com a dimensão pretendida!");
+        // Aqui não consigo 'return 1' porque a função tem de retornar um tipo Amostra.
+    }
+
+    /*
+    O novo vetor tem o mesmo tempo, a tensão é que recebe um ligeiro offset, por isso, tempo == tempo, tensão == tensão + offset.
+    */
+    for (int i = 0; i < num_amostras; ++i) {
+        new_vetor[i].tempo = vetor[i].tempo;
+        new_vetor[i].tensão = vetor[i].tensão + constante;
+    }
+
+    /*
+    Opção de salvar para ver as diferenças em Markdown entre o vetor original e o novo vetor!
+    */
+    if (save == 'S') {
+        FILE* ficheiro;
+        ficheiro = fopen ("dados_offset.md", "w");
+
+        fprintf (ficheiro, "|| Tempo | Tensão | Tensão + Constante\n|:----:|:----:|:----:|:----:|\n");
+        for (int i = 0; i < num_amostras; ++i) {
+            fprintf (ficheiro, "| Vetor [%i] | %f | %f | %f |\n", i, vetor[i].tempo, vetor[i].tensão, new_vetor[i].tensão);
+        }
+
+        printf ("Ficheiro 'dados_offset.md' guardado com successo!\n");
+    }
+
+    return new_vetor;
+}
 
 
+// Exercício 7
+void min_max (int num_amostras, Amostra* min, Amostra* max, Amostra vetor []) {
+    /*
+    Aqui convém passar, o número de amostras real, e não apenas um teste.
+    Também é importante explicar o porquê de 'void' e não 'Amostras', isto porque eu passando apontadores, já estou a alterar os valores da struct
+    por isso posso declarar fora da função, passo por referência e não por valor e altero sem ter de retornar nada porque declarei as estruturas fora.
 
+    - Pontos Importantes
+        1. '*min.tempo' não funciona, porque '*min' aponta para o apontador da struct e nós queremos aceder aos valores dentro da struct, é diferente.
+    */
+
+    float buffer_min = vetor[0].tensão;
+    float buffer_max = vetor[1].tensão;
+
+    for (int i = 0; i < num_amostras; ++i) {
+        
+        if (vetor[i].tensão < buffer_min ) {
+            min -> tensão = vetor[i].tensão;
+            min -> tempo = vetor[i].tempo;
+            buffer_min = vetor[i].tensão; // Atualizar o buffer se não, só se compara uma vez.
+        }
+
+        else if (vetor[i].tensão > buffer_max) {
+            max -> tensão = vetor[i].tensão;
+            max -> tempo = vetor[i].tempo;
+            buffer_max = vetor[i].tensão; // Atualizar o buffer se não, só se compara uma vez.
+        }
+    }
+
+    printf ("Instante Valor Minímo: %f | Valor Minínimo: %f\n", min -> tempo, min -> tensão);
+    printf ("Instante Valor Máximo: %f | Valor Máximo: %f\n", max -> tempo, max -> tensão);
+}
 
 
 int main () {
@@ -213,12 +283,14 @@ int main () {
 
     char path [50];
     char save_file_name [50];
-    char md;
+    char md; // Para guardar o vetor original
+    char save = 'S'; // Para guardar o vetor novo
     
     int num_amostras = 0;
     int* pointer_num_amostras;
     pointer_num_amostras = &num_amostras;
 
+    Amostra max, min;
 
     printf ("Digite o nome do ficheiro a abrir: ");
     /* 
@@ -243,7 +315,12 @@ int main () {
     valorMean (20, Vetor_Amostras);
     RMS (20, Vetor_Amostras);
 
+    Amostra* New_Vetor_Amostras = add_const (10, Vetor_Amostras, 5.0, save);
+
+    min_max (num_amostras, &min, &max, Vetor_Amostras);
+
 
     free (Vetor_Amostras);
+    free (New_Vetor_Amostras);
     return 0;
 }
