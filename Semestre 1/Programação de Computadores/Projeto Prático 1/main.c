@@ -251,6 +251,7 @@ void min_max (int num_amostras, Amostra* min, Amostra* max, Amostra vetor []) {
 
     - Pontos Importantes
         1. '*min.tempo' não funciona, porque '*min' aponta para o apontador da struct e nós queremos aceder aos valores dentro da struct, é diferente.
+        2. 'max -> tempo' = '(*max).tempo'
     */
 
     float buffer_min = vetor[0].tensão;
@@ -288,7 +289,40 @@ void peak_to_peak (Amostra min, Amostra max) {
 }
 
 // Exercício 9
+Amostra* subtrarirAmostras (int num_amostras, Amostra vetor1 [], Amostra vetor2 [], char save) {
 
+    Amostra* vetor_new = malloc (num_amostras * sizeof (Amostra));
+    if (vetor_new == NULL) {
+        printf ("Não foi possível criar o vetor com a dimensão pretendida!");
+        // Aqui não consigo 'return 1' porque a função tem de retornar um tipo Amostra.
+    }
+
+    for (int i = 0; i < num_amostras; ++i) {
+        /*
+        Aqui surgiu-me a dúvida do porquê de poder fazer isto numas funções acima 'vetor -> tempo' e aqui poder fazer 'vetor[i].tempo' e
+        a razão é porque [] já desferencia o apontador, é igual a (*vetor).
+        */
+        vetor_new[i].tempo = vetor1[i].tempo;
+        vetor_new[i].tensão = vetor2[i].tensão - vetor1[i].tensão;
+    }
+
+     /*
+    Opção de salvar para ver as diferenças em Markdown entre o vetor original e o novo vetor!
+    */
+    if (save == 'S') {
+        FILE* ficheiro;
+        ficheiro = fopen ("dados_sub2vetores.md", "w");
+
+        fprintf (ficheiro, "|| Tempo | Tensão Vetor 1| Tensão Vetor 2 | Tensão Vetor 3\n|:----:|:----:|:----:|:----:|:----:|\n");
+        for (int i = 0; i < num_amostras; ++i) {
+            fprintf (ficheiro, "| Vetor [%i] | %f | %f | %f | %f |\n", i, vetor_new[i].tempo, vetor1[i].tensão, vetor2[i].tensão, vetor_new[i].tensão);
+        }
+
+        printf ("Ficheiro 'dados_sub2vetores.md' guardado com successo!\n");
+    }
+    
+    return vetor_new;
+}
 
 
 int main () {
@@ -335,6 +369,8 @@ int main () {
     min_max (num_amostras, &min, &max, Vetor_Amostras);
 
     peak_to_peak (min, max);
+
+    Amostra* New_Vetor_Sub = subtrarirAmostras (10, Vetor_Amostras, New_Vetor_Amostras, save);
 
     free (Vetor_Amostras);
     free (New_Vetor_Amostras);
