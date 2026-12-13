@@ -320,9 +320,34 @@ Amostra* subtrarirAmostras (int num_amostras, Amostra vetor1 [], Amostra vetor2 
 
         printf ("Ficheiro 'dados_sub2vetores.md' guardado com successo!\n");
     }
-    
+
     return vetor_new;
 }
+
+
+void calcFrequencia(int num_amostras, Amostra vetor [], float histerese) {
+
+    int contador = 0;
+    bool estado_negativo = false;
+
+    for (int i = 0; i < num_amostras; ++i) {
+
+        if (vetor[i].tensão < - histerese) {
+            estado_negativo = true;
+        }
+
+        if (estado_negativo && vetor[i].tensão >= histerese) {
+            contador++;
+            estado_negativo = false;
+        }
+    }
+
+    float freq = contador / vetor[num_amostras - 1].tempo;
+
+    printf ("A frequência do sinal é %.1f hz!\n", freq);
+}
+
+
 
 
 int main () {
@@ -371,6 +396,9 @@ int main () {
     peak_to_peak (min, max);
 
     Amostra* New_Vetor_Sub = subtrarirAmostras (10, Vetor_Amostras, New_Vetor_Amostras, save);
+
+    calcFrequencia (num_amostras, Vetor_Amostras, 5);
+
 
     free (Vetor_Amostras);
     free (New_Vetor_Amostras);
