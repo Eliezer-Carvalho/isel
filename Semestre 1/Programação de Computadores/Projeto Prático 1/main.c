@@ -1,5 +1,6 @@
 #include <stdio.h> 
 #include <windows.h>
+#include <string.h>
 
 // Exercício 1
 typedef struct {
@@ -116,16 +117,50 @@ Amostra* func (char nome_file [], int* num_amostras) {
 
 
 // Exercício 3
-void saveFicheiro (char file_name [], int num_amostras, Amostra vetor []) {
+void saveFicheiro (char file_name [], int num_amostras, Amostra vetor [], char md) {
 
-    FILE* ficheiro;
-    ficheiro = fopen (file_name, "w");
+    /*
+    Guardar o vetor de amostras num ficheiro. Esta função permite guardar os valores em formato tradicional (txt) ou em formato
+    markdown (md) que permite uma melhor visão em termos tabulares
 
-    for (int i = 0; i < num_amostras; ++i) {
-        fprintf (ficheiro, "Vetor [%i]: Tempo: %f | Tensão: %f\n", i, vetor[i].tempo, vetor[i].tensão);
+    - Pontos Importantes
+        1. 'fprintf' para este caso é melhor do que 'fputs' porque este mesmo não permite formatação.
+        2. Uso de <string.h> para concatenar extensões aos nomes dos ficheiros com 'strcat'.
+
+    - Warnings
+        1. Eu não sei se devo fechar o ficheiro depois de o criar ou se é só quando se abre ficheiros existentes.
+    */
+
+    if (md == 'S') { // Se md for true
+
+        FILE* ficheiro;
+        strcat (file_name, ".md");
+        ficheiro = fopen (file_name, "w");
+
+        fprintf (ficheiro, "|| Tempo | Tensão |\n|:----:|:----:|:----:|\n");
+
+        for (int i = 0; i < num_amostras; ++i) {
+            fprintf (ficheiro, "| Vetor [%i] | %f | %f |\n", i, vetor[i].tempo, vetor[i].tensão);
+        }
     }
+
+    else { // Se md NÃO for true
+
+        FILE* ficheiro;
+        strcat (file_name, ".txt");
+        ficheiro = fopen (file_name, "w");
+
+        for (int i = 0; i < num_amostras; ++i) {
+            fprintf (ficheiro, "Vetor [%i]: Tempo: %f | Tensão: %f\n", i, vetor[i].tempo, vetor[i].tensão);
+        }
+    }
+
+    printf ("Ficheiro %s salvo!", file_name);
+
 }
 
+
+// Exercício 4
 
 
 int main () {
@@ -135,6 +170,7 @@ int main () {
 
     char path [50];
     char save_file_name [50];
+    char md;
     
     int num_amostras = 0;
     int* pointer_num_amostras;
@@ -152,10 +188,18 @@ int main () {
     
     Amostra* Vetor_Amostras = func (path, pointer_num_amostras);
 
-    printf ("\nDigite o nome do ficheiro para guardar o mesmo: ");
+    printf ("Digite o nome do ficheiro para guardar o mesmo: ");
     scanf ("%49s", save_file_name);
+    printf ("Deseja o ficheiro em formato Markdown [S/N] ? ");
+    scanf (" %c", &md); // Aqui tem de ter espaço, se não estamos a consumir o \0 do scanf anterior.
 
-    saveFicheiro (save_file_name, num_amostras, Vetor_Amostras);
+    // Para ficheiros '.md' aconselho não guardar todas as amostras porque depois fica dificil compilar em Markdown
+    saveFicheiro (save_file_name, num_amostras, Vetor_Amostras, md);
+    
+ 
+     
 
+
+    free (Vetor_Amostras);
     return 0;
 }
