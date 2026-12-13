@@ -161,7 +161,7 @@ void saveFicheiro (char file_name [], int num_amostras, Amostra vetor [], char m
         }
     }
 
-    printf ("Ficheiro %s salvo!", file_name);
+    printf ("Ficheiro %s salvo!\n", file_name);
 }
 
 
@@ -325,7 +325,7 @@ Amostra* subtrarirAmostras (int num_amostras, Amostra vetor1 [], Amostra vetor2 
 }
 
 
-void calcFrequencia(int num_amostras, Amostra vetor [], float histerese) {
+void calcFrequencia (int num_amostras, Amostra vetor [], float histerese) {
 
     int contador = 0;
     bool estado_negativo = false;
@@ -348,7 +348,64 @@ void calcFrequencia(int num_amostras, Amostra vetor [], float histerese) {
 }
 
 
+Amostra* filtrarRuido (int num_amostras, Amostra vetor [], int nf, char save) {
 
+    Amostra* vetor_filtro = malloc (num_amostras * sizeof (Amostra));
+    if (vetor_filtro == NULL) {
+        printf ("Não foi possível criar o vetor com a dimensão pretendida!");
+    }
+
+    for (int i = 0; i < num_amostras; i++) {
+        float sum = 0.0f;
+
+        // Caso 1: início do vetor
+        if (i < nf) {
+
+            for (int k = 0; k <= i + nf; k++) {
+                sum += vetor[k].tensão;
+            }
+
+            vetor_filtro[i].tensão = sum / (i + nf + 1);
+        }
+
+        // Caso 2: meio do vetor
+        else if (i >= nf && i < num_amostras - nf) {
+
+            for (int k = i - nf; k <= i + nf; k++) {
+                sum += vetor[k].tensão;
+            }
+
+            vetor_filtro[i].tensão = sum / (2 * nf + 1);
+        }
+
+        // Caso 3: fim do vetor
+        else {
+
+            for (int k = i - nf; k < num_amostras; k++) {
+                sum += vetor[k].tensão;
+            }
+
+            vetor_filtro[i].tensão = sum / (nf + num_amostras - i);
+        }
+
+        vetor_filtro[i].tempo = vetor[i].tempo;
+    }
+
+
+    if (save == 'S') {
+        FILE* ficheiro;
+        ficheiro = fopen ("dados_vetor_filtro.md", "w");
+
+        fprintf (ficheiro, "|| Tempo | Tensão Vetor | Tensão Vetor Filtrado |\n|:----:|:----:|:----:|:----:|\n");
+        for (int i = 0; i < num_amostras; ++i) {
+            fprintf (ficheiro, "| Vetor [%i] | %f | %f | %f |\n", i, vetor_filtro[i].tempo, vetor[i].tensão, vetor_filtro[i].tensão);
+        }
+
+        printf ("Ficheiro 'dados_vetor_filtro.md' guardado com successo!\n");
+    }
+
+    return vetor_filtro;
+}
 
 int main () {
 
@@ -377,15 +434,16 @@ int main () {
     
     Amostra* Vetor_Amostras = func (path, pointer_num_amostras);
 
-    //printf ("Digite o nome do ficheiro para guardar o mesmo: ");
-    //scanf ("%49s", save_file_name);
-    //printf ("Deseja o ficheiro em formato Markdown [S/N] ? ");
-    //scanf (" %c", &md); // Aqui tem de ter espaço, se não estamos a consumir o \0 do scanf anterior.
+    printf ("Digite o nome do ficheiro para guardar o mesmo: ");
+    scanf ("%49s", save_file_name);
+    printf ("Deseja o ficheiro em formato Markdown [S/N] ? ");
+    scanf (" %c", &md); // Aqui tem de ter espaço, se não estamos a consumir o \0 do scanf anterior.
 
     // Para ficheiros '.md' aconselho não guardar todas as amostras porque depois fica dificil compilar em Markdown
-    //saveFicheiro (save_file_name, num_amostras, Vetor_Amostras, md);
+    saveFicheiro (save_file_name, num_amostras, Vetor_Amostras, md);
     
     // Valor Médio
+    
     valorMean (20, Vetor_Amostras);
     RMS (20, Vetor_Amostras);
 
@@ -399,6 +457,7 @@ int main () {
 
     calcFrequencia (num_amostras, Vetor_Amostras, 5);
 
+    Amostra* New_Vetor_Filtro = filtrarRuido (10, Vetor_Amostras, 5, save);
 
     free (Vetor_Amostras);
     free (New_Vetor_Amostras);
