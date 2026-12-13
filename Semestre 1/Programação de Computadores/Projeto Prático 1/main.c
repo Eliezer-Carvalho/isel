@@ -272,8 +272,23 @@ void min_max (int num_amostras, Amostra* min, Amostra* max, Amostra vetor []) {
     }
 
     printf ("Instante Valor Minímo: %f | Valor Minínimo: %f\n", min -> tempo, min -> tensão);
-    printf ("Instante Valor Máximo: %f | Valor Máximo: %f\n", max -> tempo, max -> tensão);
+    printf ("Instante Valor Máximo: %f | Valor Máximo ou Valor de Pico: %f\n", max -> tempo, max -> tensão);
 }
+
+
+// Exercício 8
+void peak_to_peak (Amostra min, Amostra max) {
+    /*
+    Este exercício pede a diferença entre o valor máximo e o valor minímo, que numa tensão é o valor pico a pico.
+    O valor de pico a pico também pode ser calculado usando o valor de pico x 2. Porque valor max - valor min, sendo que este valor min é sempre negativo,
+    torna-se em valor max + valor min.
+    */
+    float peak = max.tensão - min.tensão;
+    printf ("O valor pico a pico é %f.\n", peak);
+}
+
+// Exercício 9
+
 
 
 int main () {
@@ -319,6 +334,7 @@ int main () {
 
     min_max (num_amostras, &min, &max, Vetor_Amostras);
 
+    peak_to_peak (min, max);
 
     free (Vetor_Amostras);
     free (New_Vetor_Amostras);
