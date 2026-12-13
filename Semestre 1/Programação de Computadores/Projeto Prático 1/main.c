@@ -115,6 +115,17 @@ Amostra* func (char nome_file [], int* num_amostras) {
 }
 
 
+// Exercício 3
+void saveFicheiro (char file_name [], int num_amostras, Amostra vetor []) {
+
+    FILE* ficheiro;
+    ficheiro = fopen (file_name, "w");
+
+    for (int i = 0; i < num_amostras; ++i) {
+        fprintf (ficheiro, "Vetor [%i]: Tempo: %f | Tensão: %f\n", i, vetor[i].tempo, vetor[i].tensão);
+    }
+}
+
 
 
 int main () {
@@ -123,6 +134,7 @@ int main () {
     SetConsoleCP (CP_UTF8);
 
     char path [50];
+    char save_file_name [50];
     
     int num_amostras = 0;
     int* pointer_num_amostras;
@@ -140,7 +152,10 @@ int main () {
     
     Amostra* Vetor_Amostras = func (path, pointer_num_amostras);
 
+    printf ("\nDigite o nome do ficheiro para guardar o mesmo: ");
+    scanf ("%49s", save_file_name);
 
+    saveFicheiro (save_file_name, num_amostras, Vetor_Amostras);
 
     return 0;
 }
