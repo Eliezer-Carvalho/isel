@@ -1,41 +1,58 @@
 #include <stdio.h> 
 #include <windows.h>
 
+// Exercício 1
 typedef struct {
     float tempo;
     float tensão;
 } Amostra;
 
 
+// Exercício 2
+int func (char nome_file [], int* num_amostras) {
 
-
-Amostra* func (char file_name [], int* len_amostras) {
-
+    // Variáveis 
     FILE* ficheiro;
-    char buffer [50];
+    char buffer [20];
 
-
-    ficheiro = fopen (file_name, "r");
+    // Abrir o ficheiro e Sanity Check
+    ficheiro = fopen (nome_file, "r");
     if (ficheiro == NULL) {
         printf ("Não foi possível abrir o ficheiro!");
+        return 1;
     }   
 
-    /*
-    Isto dá para fazer tudo no loop que aparece a seguir.
+    /* 
+    Quantos valores estão no ficheiro ? O professor na sebenta tem um exemplo usando 'fscanf', mas para mim faz mais sentido usar 'fgets' 
+    porque este lê linha a linha, e o num_linhas = num_amostras.
+
+    - Pontos Importantes:
+        1. 'fgets' recebe uma espécie de buffer que armazena o valor da linha, e recebe também o tamanho desse buffer (sizeof (buffer));
+        2. != NULL, porque se encontrar uma linha vazia, já acabou os exemplos. Isto só funciona porque os exemplos estão todos corridos.
+        3. != feof (ficheiro) não foi usado porque este retorna um integer, e 'fgets' retorna um ponteiro, são incomparáveis.
+    
+    - Testes Importantes:
+        1. printf ("%i", *num_amostras); - Colocar na linha 40 do código
+
+    - Cenas Interessantes:
+        1. Ao declarar o 'buffer' como um array < 20 índices, a contagem de número de exemplos já não bate certo porque há exemplos que
+        ficam overflow porque são maiores que o próprio buffer. Cada índice do array representa um char de cada amostra, ou seja um espaço no teclado. 
     */
+    while (fgets (buffer, sizeof (buffer), ficheiro) != NULL) {
+        (*num_amostras) ++;
+    }
     
-    while (fgets (buffer, sizeof (buffer), ficheiro) != NULL) { //EOF não dá, não percebo porquê
-        (*len_amostras) ++; // *len_amostras ++ -> não funciona, são coisas diferentes
-    }    
-    *len_amostras = *len_amostras - 2; // Porquê ? Porque no ficheiro as duas primeiras linhas não são amostras, a primeira (T, V) e a segunda o número de amostras
-    printf ("%i", *len_amostras);
-    
-
-    Amostra* vetor; // Criar uma variável Amostra com o nome vetor
-    vetor = (Amostra*) malloc (*len_amostras * sizeof (Amostra)); 
-    // Estamos a criar dinâmicamente um vetor de Amostras, cada indíce do vetor, passa a ter vetor[i].tempo e vetor[i].tensão
+    /*
+    Criar um array do tipo Amostra que armazene dinâmicamente todos os exemplos;
+    */
+    Amostra* vetor = malloc (*num_amostras * sizeof (Amostra)); 
+    for (int i = *num_amostras; i < (*num_amostras) + 10; ++i) {
+        printf ("Tempo: %f | Tensão: %f\n", vetor[i].tempo, vetor[i].tensão);
+    }
 
 
+
+    /*
     for (int i = 0; i < *len_amostras; ++i) {
         fgets (buffer, sizeof (buffer), ficheiro);
         
@@ -43,10 +60,10 @@ Amostra* func (char file_name [], int* len_amostras) {
             fscanf (ficheiro, "%f;%f", &vetor[i - 2].tempo, &vetor[i - 2].tensão);
         }
     }
+    */
+
 
     fclose (ficheiro);
-
-    return vetor;
 }
 
 
@@ -68,13 +85,7 @@ int main () {
     printf ("Digite o nome do ficheiro a abrir: ");
     scanf ("%s", &path);
 
-    Amostra* dados = func (path, pointer_num_amostras);
-
-    printf ("\ndados [10]: tempo: %f | tensão: %f", dados[10].tempo, dados[10].tensão);
-
-
-    free (dados);
-
+    func (path, pointer_num_amostras);
 
     return 0;
 }
