@@ -156,11 +156,37 @@ void saveFicheiro (char file_name [], int num_amostras, Amostra vetor [], char m
     }
 
     printf ("Ficheiro %s salvo!", file_name);
-
 }
 
 
 // Exercício 4
+void valorMean (int num_amostras, Amostra vetor []) {
+    /*
+    A média pode ser dada pela divisão de 1/num_amostras x Somatório dos valores de i (Vi) começando em i = 1 e terminando em num_amostras.
+    Convertendo matemática para programação, um somatório é apenas um estrutura repetitiva 'for'. 
+    */
+
+    float valor_mean;
+    float sum = 0;
+
+    for (int i = 0; i < num_amostras; ++i) {
+        sum += vetor[i].tensão; 
+    }
+
+    // É POR ESTE MOTIVO QUE C TEM DE SER BOMBARDEADO, como é que '1 / num_amostras * sum' dá 0 e '1.0f / num_amostras * sum' dá tudo correto ? 
+    // C internamente poderia converter o 1 para float
+    valor_mean = 1.0f / num_amostras * sum;
+
+    printf ("O vetor (até um total de %i amostras) tem uma média de tensão de %.2f volts!", num_amostras, valor_mean);
+}
+
+
+
+
+
+
+
+
 
 
 int main () {
@@ -188,15 +214,16 @@ int main () {
     
     Amostra* Vetor_Amostras = func (path, pointer_num_amostras);
 
-    printf ("Digite o nome do ficheiro para guardar o mesmo: ");
-    scanf ("%49s", save_file_name);
-    printf ("Deseja o ficheiro em formato Markdown [S/N] ? ");
-    scanf (" %c", &md); // Aqui tem de ter espaço, se não estamos a consumir o \0 do scanf anterior.
+    //printf ("Digite o nome do ficheiro para guardar o mesmo: ");
+    //scanf ("%49s", save_file_name);
+    //printf ("Deseja o ficheiro em formato Markdown [S/N] ? ");
+    //scanf (" %c", &md); // Aqui tem de ter espaço, se não estamos a consumir o \0 do scanf anterior.
 
     // Para ficheiros '.md' aconselho não guardar todas as amostras porque depois fica dificil compilar em Markdown
-    saveFicheiro (save_file_name, num_amostras, Vetor_Amostras, md);
+    //saveFicheiro (save_file_name, num_amostras, Vetor_Amostras, md);
     
- 
+    // Valor Médio
+    valorMean (20, Vetor_Amostras);
      
 
 
