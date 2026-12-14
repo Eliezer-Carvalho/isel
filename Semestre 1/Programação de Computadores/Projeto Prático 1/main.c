@@ -3,6 +3,7 @@
 #include <string.h>
 #include <math.h>
 
+
 // Exercício 1
 typedef struct {
     float tempo;
@@ -166,7 +167,7 @@ void saveFicheiro (char file_name [], int num_amostras, Amostra vetor [], char m
 
 
 // Exercício 4
-void valorMean (int num_amostras, Amostra vetor []) {
+void valorMédio (int num_amostras, Amostra vetor []) {
     /*
     A média pode ser dada pela divisão de 1/num_amostras x Somatório dos valores de i (Vi) começando em i = 1 e terminando em num_amostras.
     Convertendo matemática para programação, um somatório é apenas um estrutura repetitiva 'for'. 
@@ -188,7 +189,7 @@ void valorMean (int num_amostras, Amostra vetor []) {
 
 
 // Exercício 5
-void RMS (int num_amostras, Amostra vetor []) {
+void valorEficaz (int num_amostras, Amostra vetor []) {
     /*
     Root Mean Square ou em Eletrónica Valor Eficaz simboliza a tensão necessária em DC para aplicar o mesmo efeito térmico que em AC. (Se A MeMóRiA não me falha)
     RMS é a raiz de 1/num_amostras * Somatório do valor ao quadrado de i, até num_amostras começando em 1.
@@ -207,7 +208,7 @@ void RMS (int num_amostras, Amostra vetor []) {
 
 
 // Exercício 6
-Amostra* add_const (int num_amostras, Amostra vetor [], float constante, char save) {
+Amostra* createVetor_const (int num_amostras, Amostra vetor [], float constante, char save) {
     
     Amostra* new_vetor = malloc (num_amostras * sizeof (Amostra)); // Aqui cometi o erro de colocar 'sizeof (float)'
     if (new_vetor == NULL) {
@@ -243,7 +244,7 @@ Amostra* add_const (int num_amostras, Amostra vetor [], float constante, char sa
 
 
 // Exercício 7
-void min_max (int num_amostras, Amostra* min, Amostra* max, Amostra vetor []) {
+void valormin_valormax (int num_amostras, Amostra* min, Amostra* max, Amostra vetor []) {
     /*
     Aqui convém passar, o número de amostras real, e não apenas um teste.
     Também é importante explicar o porquê de 'void' e não 'Amostras', isto porque eu passando apontadores, já estou a alterar os valores da struct
@@ -278,7 +279,7 @@ void min_max (int num_amostras, Amostra* min, Amostra* max, Amostra vetor []) {
 
 
 // Exercício 8
-void peak_to_peak (Amostra min, Amostra max) {
+void valorPeak_to_peak (Amostra min, Amostra max) {
     /*
     Este exercício pede a diferença entre o valor máximo e o valor minímo, que numa tensão é o valor pico a pico.
     O valor de pico a pico também pode ser calculado usando o valor de pico x 2. Porque valor max - valor min, sendo que este valor min é sempre negativo,
@@ -289,7 +290,7 @@ void peak_to_peak (Amostra min, Amostra max) {
 }
 
 // Exercício 9
-Amostra* subtrarirAmostras (int num_amostras, Amostra vetor1 [], Amostra vetor2 [], char save) {
+Amostra* createVetor_subtrair (int num_amostras, Amostra vetor1 [], Amostra vetor2 [], char save) {
 
     Amostra* vetor_new = malloc (num_amostras * sizeof (Amostra));
     if (vetor_new == NULL) {
@@ -325,7 +326,7 @@ Amostra* subtrarirAmostras (int num_amostras, Amostra vetor1 [], Amostra vetor2 
 }
 
 
-void calcFrequencia (int num_amostras, Amostra vetor [], float histerese) {
+void calcFreq (int num_amostras, Amostra vetor [], float histerese) {
 
     int contador = 0;
     bool estado_negativo = false;
@@ -348,7 +349,7 @@ void calcFrequencia (int num_amostras, Amostra vetor [], float histerese) {
 }
 
 
-Amostra* filtrarRuido (int num_amostras, Amostra vetor [], int nf, char save) {
+Amostra* filtrarNoise (int num_amostras, Amostra vetor [], int nf, char save) {
 
     Amostra* vetor_filtro = malloc (num_amostras * sizeof (Amostra));
     if (vetor_filtro == NULL) {
