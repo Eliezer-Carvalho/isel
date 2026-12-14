@@ -3,7 +3,9 @@
 
 #define BUFFER_SIZE 50
 
-void escrever_linhas (FILE* ficheiro, char buffer [], int linhas) {
+void escrever_linhas (FILE* ficheiro, int linhas) {
+
+    char buffer [20];
 
     if (linhas == 0) {
         printf ("Sem linhas para mostrar!");

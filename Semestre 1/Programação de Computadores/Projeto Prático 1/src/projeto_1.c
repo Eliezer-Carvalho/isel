@@ -1,16 +1,27 @@
 #include "projeto_1.h"
 
-#include <stdio.h> 
-#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <math.h>
 
 
-// Exercício 1
-typedef struct {
-    float tempo;
-    float tensão;
-} Amostra;
+// Add On
+void escreverLinhas (FILE* ficheiro, int linhas) {
+
+    char buffer [20];
+
+    if (linhas == 0) {
+        printf ("Sem linhas para mostrar!");
+    }
+
+    else {
+        for (int i = 0; i < linhas; ++i) {
+            fgets (buffer, sizeof (buffer), ficheiro);
+            printf ("%s", buffer);
+        }
+    }
+}
 
 
 // Exercício 2
@@ -118,6 +129,7 @@ Amostra* createVetor (char nome_file [], int* num_amostras) {
             fscanf (ficheiro, "%f;%f", &vetor[i].tempo, &vetor[i].tensão);    
         }
     
+        printf ("Foi alocado dinâmicamente um vetor de tamanho %i.", *num_amostras);
         // free (vetor);
         fclose (ficheiro);
         return vetor;
@@ -184,9 +196,9 @@ void valorMédio (int num_amostras, Amostra vetor []) {
 
     // É POR ESTE MOTIVO QUE C TEM DE SER BOMBARDEADO, como é que '1 / num_amostras * sum' dá 0 e '1.0f / num_amostras * sum' dá tudo correto ? 
     // C internamente poderia converter o 1 para float
-    valor_mean = 1.0f / num_amostras * sum;
+    valor_mean = sum / num_amostras;
 
-    printf ("O vetor (até um total de %i amostras) tem uma média de tensão de %.2f volts!\n", num_amostras, valor_mean);
+    printf ("O vetor (até um total de %i amostras) tem uma média de tensão de %.4f volts!\n", num_amostras, valor_mean);
 }
 
 
@@ -203,7 +215,7 @@ void valorEficaz (int num_amostras, Amostra vetor []) {
     for (int i = 0; i < num_amostras; ++i) {
         sum += vetor[i].tensão * vetor[i].tensão;
     }
-    rms = sqrt ((1.0f / num_amostras) * sum);
+    rms = sqrt (sum / num_amostras);
 
     printf ("O vetor (até um total de %i amostras) tem um valor eficaz de %.2f volts!\n", num_amostras, rms);
 }

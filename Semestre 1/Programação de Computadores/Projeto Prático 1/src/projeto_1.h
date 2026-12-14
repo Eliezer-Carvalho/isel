@@ -1,11 +1,17 @@
 #ifndef PC_PROJ_1
 #define PC_PROJ_1
 
+#include <stdio.h> //*FILE
+
+
 // Exercício 1
 typedef struct {
     float tempo;
     float tensão;
 } Amostra;
+
+// Add On
+void escreverLinhas (FILE* ficheiro, int num_linhas);
 
 // Exercício 2
 Amostra* createVetor (char nome_file [], int* num_amostras);
