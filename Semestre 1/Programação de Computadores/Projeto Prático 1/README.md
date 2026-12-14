@@ -70,3 +70,59 @@ void valormin_valormax (int num_amostras, Amostra* min, Amostra* max, Amostra ve
 ```
 <hr>
 
+Esta função representa o exercício 8 do enunciado. A mesma recebe as duas estruturas criadas com a função anterior.
+
+```c
+void valorAmp_peak_to_peak (Amostra min, Amostra max);
+```
+<hr>
+
+Esta função representa o exercício 9 do enunciado. A mesma recebe o número de amostras que o utilizar pretende subtrair. Recebe também dois vetores para realizar a subtração entre ambos. Retorna um novo vetor que resulta da subtração entre ambos os vetores. Mais uma vez, esta função tem também a opção de criar um ficheiro Markdown que ajuda a perceber a funcionalidade do programa.
+
+```c
+Amostra* createVetor_subtrair (int num_amostras, Amostra vetor1 [], Amostra vetor2 [], char save);
+```
+
+<hr>
+
+Esta função representa o exercício 10 do enunciado. A mesma recebe o número total de amostras e um vetor.
+
+```c
+void calcFreq (int num_amostras, Amostra vetor [], float histeresse);
+```
+
+<hr>
+
+Esta função representa o exercício 11 do enunciado. A mesma recebe o número total de amostras e um vetor. Aplica um filtro Passa-Baixo.
+```c
+Amostra* filtrarNoise (int num_amostras, Amostra vetor [], int nf, char save);
+
+```
+
+<h2> Directory Tree </h2>
+
+```txt
+|
+├── src/
+|  ├── projeto_1.c
+|  ├── projeto_1.h
+|
+├── utils/
+|  ├── data.csv
+|  ├── enunciado.pdf
+|
+├── main.c
+├── main.exe
+```
+
+<h2> Run It Yourself </h2>
+
+```cmd
+git clone https://github.com/Eliezer-Carvalho/isel.git
+cd isel
+cd "Semestre 1"
+cd "Programação de Computadores"
+cd "Projeto Prático 1"
+gcc -Wall -Wextra main.c src/projeto_1.c -o main.exe -lm
+```
+
