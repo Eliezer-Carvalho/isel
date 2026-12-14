@@ -28,3 +28,35 @@ A função, começa com uma estrutura condicional, percebendo qual o valor de <b
 ```c
 void saveFicheiro (char file_name [], int num_amostras, Amostra vetor [], char md);
 ```
+<hr>
+
+Esta função, representa o exercício 4 do enunciado. A mesma recebe o <b>número de amostras TOTAL</b>, saliento esta variável porque pode haver alguma confusão com certas variáveis no futuro. Aqui como queremos calcular a média, para o fazer de maneira real temos de saber o número de exemplos existentes. A segunda variável recebe o 'vetor' sobre o qual queremos calcular a média. 
+
+A função usa uma estrutura repetitiva para iterar sobre os valores de tensão do vetor fornecido e depois soma esse valor a uma variável inicializada a 0, <b>sum</b>. No fim calcula a média.
+
+$$
+\text {Valor Médio} = \frac {\text{Soma dos Valores de Tensão}} {\text {Número Amostras}}
+$$
+
+Em Eletrónica, em valores de tensão AC, é normal e expectável o valor médio rondar o 0. Isto tem a ver com a variação da tensão, do positivo para o negativo.
+
+```c
+void valorMédio (int num_amostras, Amostra vetor []);
+```
+<hr>
+
+Esta função, representa o exercício 5 do enunciado. A mesma recebe o <b>número de amostras TOTAL</b> e o vetor sobre o qual queremos saber o valor eficaz.
+
+O valor eficaz representa a tensão equivalente em DC para aplicar o mesmo consumo térmico que a tensão em AC.
+
+```c
+void valorEficaz (int num_amostras, Amostra vetor []);
+```
+<hr>
+
+Esta função, representa o exercício 6 do enunciado. A mesma recebe uma variável <b>num_amostras</b> que NÃO tem que ser o valor total de amostras. É possível 
+
+
+```c
+Amostra* createVetor_const (int num_amostras, Amostra vetor [], float constante, char save);
+```
