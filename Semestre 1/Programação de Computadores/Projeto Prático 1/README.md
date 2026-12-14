@@ -54,9 +54,19 @@ void valorEficaz (int num_amostras, Amostra vetor []);
 ```
 <hr>
 
-Esta função, representa o exercício 6 do enunciado. A mesma recebe uma variável <b>num_amostras</b> que NÃO tem que ser o valor total de amostras. É possível 
-
+Esta função, representa o exercício 6 do enunciado. A mesma recebe uma variável <b>num_amostras</b> que NÃO tem que ser o valor total de amostras. É possível passar um valor inferior. Isto foi criado só para o ficheiro salvo não ficar tão grande. Mais uma vez, implementei nesta função a possibilidade de salvar o ficheiro em formato Markdown.
 
 ```c
 Amostra* createVetor_const (int num_amostras, Amostra vetor [], float constante, char save);
 ```
+<hr>
+
+Esta função representa o exercício 7 do enunciado. A mesma recebe a variável <b>num_amostras</b> que corresponde ao valor total das amostras. Recebe também apontadores para duas estruturas, <b>min</b> e <b>max</b>, nestas, estarão guardados os valores de tempo e tensão. Recebe também o vetor sobre o qual queremos saber o valor mínimo.
+
+Nesta função usei a terminologia <i>'min -> tensão'</i> que é igual a <i>'(*min).tensão'</i>.
+
+```c
+void valormin_valormax (int num_amostras, Amostra* min, Amostra* max, Amostra vetor []);
+```
+<hr>
+
